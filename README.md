@@ -38,6 +38,7 @@ Speicher:
  - heap
  - speicher
  - stackoverflow
+ - pushnpop
 
 #### Vorlesung 13 - [RS] Dynamic Data Structures II
 
