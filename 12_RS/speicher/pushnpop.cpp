@@ -49,6 +49,7 @@ int main() {
 
     mystack.swap(mystack2);
 
+    // schleife ausgabe des Objekts
     cout << "mystack 1 = ";
     while (!mystack.empty()){
         cout << mystack.top() <<" ";
