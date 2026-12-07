@@ -35,7 +35,7 @@ int main() {
         zahlen[i] = i;
     }
     for (int i = 0; i < n; i++) {
-        cout << zahlen[i] << endl;
+        cout << zahlen[i] << ", ";
     }
 
     // passender Delete verwenden
