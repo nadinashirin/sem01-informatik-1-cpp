@@ -1,0 +1,12 @@
+
+
+#ifndef INF1_CPLUS_LEARNING_DUNGEON_H
+#define INF1_CPLUS_LEARNING_DUNGEON_H
+
+
+class dungeon
+{
+};
+
+
+#endif //INF1_CPLUS_LEARNING_DUNGEON_H
