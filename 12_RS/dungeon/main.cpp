@@ -12,10 +12,10 @@ int main() {
     // konstruktor (anzahl elemente, anfagnswert jedes Elements)
     std::vector<char> felder(width*height, zeichen);
 
-    //felder[2] = 'P';
-
     // Spieler als Pointer
-    int* player = &index;
+    char* player = &felder[2]; // & Adresse von Feld 2
+    *player = 'P'; // zu Adresse in player gespeichert gehen und P reinspeichern
+
     for (int  i = 0; i < height; i++){
         for (int j = 0; j < width; j++)
         {
