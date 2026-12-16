@@ -14,9 +14,8 @@ int main() {
     std::vector<char> felder(width*height, zeichen);
 
     // Spieler als Pointer - Startposition
-    char* player = &felder[7]; // & Adresse von Feld *Zahl des Index
+    char* player = &felder[1]; // & Adresse von Feld *Zahl des Index
     *player = 'P'; // zu Adresse in player gespeichert gehen und P reinspeicher
-
 
     // leeren
     *player = '.';
@@ -38,6 +37,28 @@ int main() {
     // nach untern
     player += width; // -= width : nach oben
     *player = 'P';
+
+    *player = '.';
+
+    // nach oben
+    player -= width;
+    *player = 'P';
+
+    // begin Pointer zeigt immer auf das erste Element des Vektors
+   char* begin = &felder.front();
+
+    std::ptrdiff_t abstand = player - begin; // std::ptrdiff_t = Ganzzahltyp
+    std::cout << "Spielerindex: " << abstand << std::endl;
+
+    // zeile berechnen
+    int row = abstand / width;
+    std::cout << row << std::endl;
+
+    // spalte berechnen
+    int col = abstand % width;
+    std::cout << col <<  std::endl;
+
+
 
 
     for (int  i = 0; i < height; i++){
