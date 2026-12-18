@@ -32,15 +32,21 @@ int main()
         return 1;
     }
 
-    // Spieler als Pointer - Startposition
-    char* player = &felder[startposition]; // & Adresse von Feld *Zahl des Index
-    *player = 'P'; // zu Adresse in player gespeichert gehen und P reinspeicher
-
     felder[6] = '#';
     felder[8] = '#';
     felder[11]= '#';
     felder[16] = '#';
     felder[17] = '#';
+
+    if (felder[startposition] == '#')
+    {
+        std::cout << "Dort steht eine Wand!" << std::endl;
+        return 1;
+    }
+
+    // Spieler als Pointer - Startposition
+    char* player = &felder[startposition]; // & Adresse von Feld *Zahl des Index
+    *player = 'P'; // zu Adresse in player gespeichert gehen und P reinspeicher
 
 
     // begin Pointer zeigt immer auf das erste Element des Vektors
@@ -81,9 +87,10 @@ int main()
             return 0;
         }
 
+        // nach links
         if (richtung == 'd')
         {
-            if (col < width - 1 && *(player + 1) != '#'  ) {
+            if (col < felder.front() - 1 && *(player + 1) != '#'  ) {
                 *player = '.';
                 player++;
                 *player = 'P';
@@ -92,36 +99,39 @@ int main()
             }
         }
 
+        // nach links
         else if (richtung == 'a')
         {
-            if (col > width - 5 && *(player - 1 ) != '#' ) {
+            if (col > width - 5 && *(player - 1) != '#') {
                 *player = '.';
                 player--;
                 *player = 'P';
             } else {
-                std::cout << "Dort steht eine Wand!" << std::endl;
+                std::cout << "Bewegung ist nicht moeglich!" << std::endl;
             }
         }
 
+        // nach unten
         else if (richtung == 's')
         {
-            if (row < height - 1 && *(player - 5 ) != '#' ) {
+            if (row < width - 1 && *(player - 5) != '#') {
                 *player = '.';
                 player += width;
                 *player = 'P';
             } else {
-                std::cout << "Dort steht eine Wand!" << std::endl;
+                std::cout << "Bewegung ist nicht moeglich!" << std::endl;
             }
         }
 
-        else if (richtung == 'd')
+        // nach oben
+        else if (richtung == 'w')
         {
-            if (row > height - 5 && *(player + 5 ) != '#' ) {
+            if (row > height - 5 && *(player + 5) != '#') {
                 *player = '.';
                 player -= width;
                 *player = 'P';
             } else {
-                std::cout << "Dort steht eine Wand!" << std::endl;
+                std::cout << "Bewegung ist nicht moeglich!" << std::endl;
             }
 
         }
@@ -131,7 +141,7 @@ int main()
             start = false;
         } else
         {
-            std::cout << "Ungueltige Ausgabe" << std::endl;
+            std::cout << "Bewegung ist nicht moeglich!" << std::endl;
         }
     }
     return 0;
