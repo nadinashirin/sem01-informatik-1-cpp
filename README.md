@@ -34,8 +34,7 @@ The course covers foundational programming concepts, and provides an introductio
 #### Vorlesung 11 - [FF] Dynamic Memory, Pointers, Dynamic Data Structures I
 
 #### Vorlesung 12 - [RS] Memory Management with Classes
-Dungeon:
- - dungeon
+Dungeon
 Speicher:
  - heap
  - speicher
