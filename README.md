@@ -35,6 +35,7 @@ The course covers foundational programming concepts, and provides an introductio
 
 #### Vorlesung 12 - [RS] Memory Management with Classes
 Dungeon
+
 Speicher:
  - heap
  - speicher
