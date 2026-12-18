@@ -36,6 +36,13 @@ int main()
     char* player = &felder[startposition]; // & Adresse von Feld *Zahl des Index
     *player = 'P'; // zu Adresse in player gespeichert gehen und P reinspeicher
 
+    felder[6] = '#';
+    felder[8] = '#';
+    felder[11]= '#';
+    felder[16] = '#';
+    felder[17] = '#';
+
+
     // begin Pointer zeigt immer auf das erste Element des Vektors
     char* begin = &felder.front();
 
@@ -76,46 +83,45 @@ int main()
 
         if (richtung == 'd')
         {
-            if (col < width - 1) {
+            if (col < width - 1 && *(player + 1) != '#'  ) {
                 *player = '.';
                 player++;
                 *player = 'P';
             } else {
-                std::cout << "nicht mehr nach rechts" << std::endl;
+                std::cout << "Dort steht eine Wand!" << std::endl;
             }
         }
 
         else if (richtung == 'a')
         {
-            if (col > width - 5) {
+            if (col > width - 5 && *(player - 1 ) != '#' ) {
                 *player = '.';
                 player--;
                 *player = 'P';
             } else {
-                std::cout << "nicht mehr nach links" << std::endl;
+                std::cout << "Dort steht eine Wand!" << std::endl;
             }
         }
 
         else if (richtung == 's')
         {
-            if (row < height - 1) {
+            if (row < height - 1 && *(player - 5 ) != '#' ) {
                 *player = '.';
                 player += width;
                 *player = 'P';
             } else {
-                std::cout << "nicht mehr nach unten" << std::endl;
+                std::cout << "Dort steht eine Wand!" << std::endl;
             }
         }
 
         else if (richtung == 'd')
         {
-            // nicht mehr nach oben
-            if (row > height - 5) {
+            if (row > height - 5 && *(player + 5 ) != '#' ) {
                 *player = '.';
                 player -= width;
                 *player = 'P';
             } else {
-                std::cout << "nicht mehr nach oben" << std::endl;
+                std::cout << "Dort steht eine Wand!" << std::endl;
             }
 
         }
