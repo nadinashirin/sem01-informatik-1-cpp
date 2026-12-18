@@ -13,6 +13,29 @@ int main() {
     // konstruktor (anzahl elemente, anfagnswert jedes Elements)
     std::vector<char> felder(width*height, zeichen);
 
+    int start = 0;
+    char antwort;
+
+    /* start of Game
+    if (start == 0)
+    {
+
+        std::cout << "Do you want to play?" << std::endl;
+        std::cin >> antwort;
+        std::cin.fail();
+
+        if (antwort == 'yes' || antwort == 'Y')
+        {
+            // start paly function
+
+        }else if (antwort == 'no' || antwort == 'N')
+        {
+            return 0;
+        }
+
+
+    }
+*/
     int startposition;
     std::cout << "Eingabe des Startpuntkes(0-24): " << std::endl;
     std::cin >> startposition;
@@ -94,6 +117,7 @@ int main() {
         std::cout << "nicht mehr nach oben" << std::endl;
     }
 
+// while loope for game start
 
 
     for (int  i = 0; i < height; i++){

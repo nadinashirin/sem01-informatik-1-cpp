@@ -6,6 +6,12 @@
 
 class dungeon
 {
+public:
+
+
+private:
+    // STartfunction of Game
+    bool startfuncition() const;
 };
 
 
