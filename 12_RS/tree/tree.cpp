@@ -21,6 +21,7 @@ int main()
     root->left->left = new Node{25, nullptr, nullptr};
     root->left->right = new Node{30, nullptr, nullptr};
 
+
     // -> Kurzschreibweise, um einen Pointer zu dereferenzieren
     std::cout << root->value << std::endl;
     std::cout << root->left->value << std::endl;
