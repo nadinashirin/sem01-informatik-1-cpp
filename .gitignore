@@ -68,6 +68,16 @@ Testing/
 .DS_Store
 .vscode/
 
+# Kompilierte Programme ohne Dateiendung (z.B. "heap" nach g++ heap.cpp -o heap)
+# -> in den Themenordnern alles ohne Endung ignorieren
+/[0-9][0-9]_*/**/*
+!/[0-9][0-9]_*/**/
+!/[0-9][0-9]_*/**/*.*
+# Summaries nie ignorieren (Dateien und Ordner mit "summary" im Namen, auch ohne Endung)
+!/[0-9][0-9]_*/**/*summary*
+!/[0-9][0-9]_*/**/*summary*/**
+!/[0-9][0-9]_*/**/*Summary*
+!/[0-9][0-9]_*/**/*Summary*/**
 *.dSYM/
 # Endungen von oben wieder ignorieren (die Ausnahme *.* hat sie freigegeben)
 *.out
