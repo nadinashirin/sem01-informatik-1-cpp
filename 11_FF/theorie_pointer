@@ -1,0 +1,9 @@
+--------------------------
+Operatoren
+--------------------------
+- &x:	Address-of (Liefert die Adresse von x)
+- *p:	Dereferenzierung (Greift auf das Objekt hinter p zu)
+
+der Stern (*) hat zwei Bedeutung;
+    1. int* = Typedeklaration (Pointer)
+    2. *p = als Operator (siehe oben) - dereferenzieren den Pointer und verändern das referenzierte Objekt.

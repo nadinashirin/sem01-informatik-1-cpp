@@ -1,0 +1,51 @@
+--------------------------
+Speicher
+--------------------------
+Ablauf der Speicher klasse:
+
+1. main() läuft noch nicht - Stack-Pointer (Register in der CPU) zeigt auf (0x1000) - Random adresse :)
+    - SP speichert sich eine Zahl, momentan: die Adresse der aktuellen Stackspitze
+        unterhalb ist alles Frei
+
+2. Start der main() - Stack wächst, weil der SP 'verschoben' wird,
+    da a, p und b einen eigenen Stack Frame bekommen im RAM. SP liegt jetzt bei b
+
+    // Technische info
+    Mit „Stack Pointer zurückschieben“: Die CPU hat ein Register (bei x86-64 heisst es rsp), in dem eine einzige Zahl steht,  die Adresse der Stack-Spitze.
+    Dabei passiert jedes Mal dasselbe:
+        - Speicher reservieren heisst: Die Zahl wird kleiner, zum Beispiel sub rsp, 24. Der Stack wächst in Richtung kleinerer Adressen.
+        - Speicher freigeben heisst: Die Zahl wird wieder grösser, zum Beispiel add rsp, 24.
+    Alles, was über dem SP liegt, ist belegt. Alles darunter gilt als frei, auch wenn dort noch alte Werte stehen.
+
+    -> Ablauf step für step in Main - KOMMENTARE
+
+3. return 0; - das ganze Frame von main ist weider frei -> SP wurde zurück gesetzt
+
+--------------------------
+Stackoverflow
+--------------------------
+Funktion test wird ohne Abbruch in einer endlose Rekursion wieder aufgerufen.
+
+Ausgabe in der Konsole:
+Process finished with exit code 139 (interrupted by signal 11:SIGSEGV)
+
+--------------------------
+heap
+--------------------------
+
+1. main() wird gestartet - der heap ist leer weil noch nichts reserviert ist
+    grosser Speicherbereich der komplett frei ist
+2. funktion wird aufgerufen - im heap passiert noch nichts
+
+     -> Ablauf step für step in Main - KOMMENTARE
+
+Weitere:
+    - Aliasing: 2 Pointer aber nur 1 Objekt
+
+
+
+Wieso Heap und Stack:
+Der Stack ermöglicht eine effiziente, automatische Speicherverwaltung für Funktionsaufrufe und lokale Variablen.
+Der Heap ermöglicht eine flexible, dynamische Speicherverwaltung für Objekte,
+deren Speicherbedarf oder Lebensdauer nicht unmittelbar an einen Funktionsaufruf gebunden sein soll.
+Durch die Kombination beider Speicherbereiche können Programme effizient und flexibel mit Daten arbeiten.
