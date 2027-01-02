@@ -90,7 +90,7 @@ int main()
         // nach links
         if (richtung == 'd')
         {
-            if (col < felder.front() - 1 && *(player + 1) != '#'  ) {
+            if (col < width - 1 && *(player + 1) != '#'  ) {
                 *player = '.';
                 player++;
                 *player = 'P';
@@ -114,7 +114,7 @@ int main()
         // nach unten
         else if (richtung == 's')
         {
-            if (row < width - 1 && *(player - 5) != '#') {
+            if (row < width - 1 && *(player + 5) != '#') {
                 *player = '.';
                 player += width;
                 *player = 'P';
@@ -126,7 +126,7 @@ int main()
         // nach oben
         else if (richtung == 'w')
         {
-            if (row > height - 5 && *(player + 5) != '#') {
+            if (row > height - 5 && *(player - 5) != '#') {
                 *player = '.';
                 player -= width;
                 *player = 'P';
