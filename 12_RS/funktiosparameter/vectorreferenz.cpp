@@ -17,6 +17,17 @@ void einfuegen (std::vector<int>& v, int wert)
     v.insert(v.begin(), wert);
 }
 
+int summe(std::vector<int>& v)
+{
+  int ergebnis = 0;
+    for (int zahl : v)
+    {
+        ergebnis = ergebnis + zahl;
+    }
+
+    return ergebnis;
+}
+
 
 
 int main()
@@ -29,6 +40,11 @@ int main()
     std::cout << std::endl;
     printVec(zahlen);
 
+    // summe
+    std::cout << std::endl;
+    int total = summe(zahlen);
+   std::cout << total << std::endl;
+
     // eingabe
     int eingabe;
     std::cout << std::endl;
@@ -36,6 +52,8 @@ int main()
     std::cin >> eingabe;
     einfuegen(zahlen, eingabe);
     printVec(zahlen);
+
+
 
     return 0;
 }
