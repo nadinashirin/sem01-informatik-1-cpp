@@ -29,7 +29,7 @@ public:
     void zeigeSpeicher(const char* name) const {
         std::cout << "\n--- " << name << " ---\n";
         std::cout << "Adresse des Objekts    &" << name << "        = " << this   << "\n"; // this = Adresse des Pointers selbst(STACK hier weil Pointer leigt lokal)
-        std::cout << "Adresse des Zeigers    &" << name << ".alter  = " << &alter << "\n" // &alter = Adresse des Zeigers selbst.
+        std::cout << "Adresse des Zeigers    &" << name << ".alter  = " << &alter << "\n"; // &alter = Adresse des Zeigers selbst.
         std::cout << "Inhalt des Zeigers      " << name << ".alter  = " << alter  << "  (zeigt hierhin)\n"; // alter = INHALT des Zeigers - hier auf Heap
 
 
