@@ -1,0 +1,17 @@
+#include <iostream>
+
+void countdown(int start) // Wert wird genommen
+{
+    // i wird zum gegebenen Wert, schleife solange durchführen 1 > 0, und Schritt i--
+    for (int i = start; i > 0; i--)
+    {
+        std::cout << "--";
+    }
+}
+
+int main()
+{
+
+    countdown(3); // als int Wert Eingabe für die countdown Schleife
+
+}
